@@ -1,4 +1,4 @@
-<div align="center">
+﻿<div align="center">
 
 # 🏥 NHFRI HIMS
 ### Hospital Information Management System — Legacy-to-Web Migration
@@ -181,7 +181,10 @@ graph LR
 - **Consultant Time Setup** — mirrors an existing legacy desktop screen: generates
   per-doctor daily appointment slots from a start time, interval, and patient count.
 - **Consultant Management** — admin CRUD mapping hospital staff to the "active
-  consultants" used across every booking module.
+  consultants" used across every booking module; contact details (email, mobile)
+  captured here write to the one HR record shared with the rest of the hospital's
+  systems, so the data stays usable system-wide instead of becoming a module-local
+  duplicate that can drift out of date.
 - **SMS notifications** — a reusable, provider-agnostic SMS sending/logging
   service (behind a third-party gateway), triggered on booking confirmation and
   on admission requests; every attempt is logged for traceability, and the
@@ -216,6 +219,10 @@ graph LR
 - Auto-refreshes every 30s without blocking the UI: pauses while the browser tab is
   backgrounded and catches up instantly on refocus; a failed refresh keeps the last
   good data on screen with a stale-data notice, rather than blanking the view.
+- A bilingual (Bangla/English), color-coded combined-branch summary stat and a
+  consistent "live" indicator are reused across the public page, the dashboard
+  page, and the home-page embed, so every surface that shows this data reads as
+  one system rather than three different ones.
 
 </details>
 
@@ -237,7 +244,9 @@ graph LR
   present in any response while that question is still live; a dedicated
   adversarial review pass (reviewing my own feature against itself) caught and
   closed a subtler leak where a submission's own response quietly confirmed
-  correctness before the round had closed.
+  correctness before the round had closed. A question is also locked the moment a
+  participant navigates away from its screen, closing off answering with
+  outside help mid-question.
 - Automatic scoring with a time-based tiebreaker, duplicate-submission and
   re-join handling (a dropped connection resumes the same participant instead of
   being rejected), and a printable results / leaderboard page.
