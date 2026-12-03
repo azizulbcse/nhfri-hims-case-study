@@ -244,9 +244,7 @@ graph LR
   present in any response while that question is still live; a dedicated
   adversarial review pass (reviewing my own feature against itself) caught and
   closed a subtler leak where a submission's own response quietly confirmed
-  correctness before the round had closed. A question is also locked the moment a
-  participant navigates away from its screen, closing off answering with
-  outside help mid-question.
+  correctness before the round had closed.
 - Automatic scoring with a time-based tiebreaker, duplicate-submission and
   re-join handling (a dropped connection resumes the same participant instead of
   being rejected), and a printable results / leaderboard page.
