@@ -141,6 +141,12 @@ graph LR
   or an admin.
 - Role-based permissions throughout: only active staff can post, only the author
   or an admin can edit, and view-counting stays correct under concurrent use.
+- **SMS/Email communication log** — a searchable, paginated audit view across
+  every outbound SMS and email the system sends (appointment confirmations,
+  admission requests, automated alerts), with the sending doctor and patient
+  resolved onto each record, all-time and daily send/success/failure stats, a
+  full-detail view for truncated message bodies, CSV export of the current
+  filtered result set, and a per-category volume breakdown.
 
 </details>
 
@@ -299,6 +305,14 @@ graph LR
 - 🧱 **External-dependency isolation** — the third-party SMS gateway integration
   is wrapped so a delivery failure there can never cascade into a false failure
   on the underlying booking/admission API call.
+- 🧮 **Aggregate-query edge cases caught before production** — a reporting query
+  that passed every manual test still had two latent failure modes only a
+  zero-activity day would expose: a database restriction on mixing a scalar
+  subquery with aggregate functions, and an aggregate function silently
+  returning null instead of zero when no rows match, either of which would
+  have crashed a non-nullable field on the first fully quiet day. Both were
+  found and fixed by deliberately testing that edge case, not by waiting for
+  it to happen in production.
 
 ## 📝 Note on Scope
 
