@@ -181,6 +181,19 @@ graph LR
   Request" action server-enforced to apply only to today's entries, and a
   standalone lookup so staff can verify a patient's claimed booking by phone
   number alone.
+- **Duplicate Admit Request prevention** — server-side check blocking a second
+  pending admission request for the same patient; a deliberate second pass
+  against live data caught two real gaps the first version missed — a
+  cancelled request being treated as still "pending", and stray whitespace on
+  patient IDs defeating an exact-match comparison and letting 8 real duplicate
+  pairs through.
+- **Admit Request Summary Report** — a new report page breaking down
+  Requested/Admitted/Pending/Cancelled admission requests per doctor per day,
+  built for an audience ranging from consulting professors to ward attendants.
+- **Focused Admit entry point** — a dedicated `/admit` route for staff who only
+  handle admissions, implemented as a thin wrapper reusing the same booking
+  component rather than a duplicated page, so a future fix to one applies to
+  both.
 - **Appointment Date Switch** — a single-row "current booking date" control used
   hospital-wide, redesigned with a complete, append-only audit trail, without
   altering the existing production table.
@@ -313,6 +326,16 @@ graph LR
   have crashed a non-nullable field on the first fully quiet day. Both were
   found and fixed by deliberately testing that edge case, not by waiting for
   it to happen in production.
+- 🧭 **Framework behavior verified, not assumed** — a URL-hash-based feature
+  flag silently got stuck after client-side navigation, because Next.js's
+  router updates history without firing the browser's native `hashchange`
+  event; traced to the actual cause and replaced with the router's own
+  `useSearchParams()`, which stays in sync on every client-side navigation.
+- 🕰️ **Designed for sessions no one remembers to end** — a page that derived
+  "today" once at load time would have silently saved new entries under
+  yesterday's date for any session left open past midnight; the date and a
+  cached "next business day" value now both self-correct in the background,
+  without requiring a refresh or logout.
 
 ## 📝 Note on Scope
 
