@@ -285,6 +285,23 @@ graph LR
 
 </details>
 
+### 📡 IT Network Directory
+
+<details>
+<summary><b>Floor-wise IP/PABX reference for IT staff, built on a decade-old internal table</b></summary>
+
+- Found and reused an existing internal table that had quietly been tracking
+  IP addresses for years with no API or UI in front of it, instead of creating
+  a parallel one — renamed and extended it in place, keeping its ~180 existing
+  rows intact.
+- Models each branch's actual building layout (separate floor ranges per
+  building, one branch with none) as plain configuration rather than new
+  schema, so a site-specific structural detail doesn't leak into the database.
+- Status-toggle only, no hard delete, consistent with the rest of the system's
+  no-destructive-writes convention on production data.
+
+</details>
+
 ### ⚙️ Platform Engineering
 
 <details>
