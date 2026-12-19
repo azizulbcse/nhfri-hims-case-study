@@ -209,6 +209,10 @@ graph LR
   on admission requests; every attempt is logged for traceability, and the
   gateway call is fully isolated so a delivery failure can never turn an
   already-successful booking into a false failure response.
+- **Historical list lookup** — staff can pull up and print a past day's
+  appointment or admission list for any consultant; the booking form itself is
+  made unreachable once a past date is selected, since the write path has no
+  date restriction of its own to fall back on.
 
 </details>
 
@@ -302,6 +306,30 @@ graph LR
 
 </details>
 
+### 📅 Holiday Calendar & Public Lookup
+
+<details>
+<summary><b>Admin-managed holiday calendar feeding a public, no-login lookup page</b></summary>
+
+- **Bulk entry tools** — a weekly-recurrence generator (e.g. every Friday across
+  a date range) and a paste-a-list parser accepting several date formats,
+  replacing what had been roughly a hundred one-by-one manual entries a year.
+- **Provisional-date handling** — moon-sighting-dependent holidays (Eid and
+  similar observances) are flagged as provisional with a one-click day-shift
+  control, since their gazetted date can move by a day once the moon is
+  actually sighted.
+- **Copy-to-next-year** — carries forward only the fixed-date holidays (never
+  the weekly or moon-dependent ones) into the following year, with duplicate
+  detection against whatever's already entered.
+- **Public holiday lookup** — a no-login page showing the next upcoming
+  holiday with a countdown, served by a dedicated read-only endpoint that
+  never exposes the admin view's internal audit fields.
+- Default list ordering changed from a flat date sort to "nearest upcoming
+  first, then most recent past" — a flat sort was burying what mattered most
+  under whichever year happened to have the latest entries.
+
+</details>
+
 ### ⚙️ Platform Engineering
 
 <details>
@@ -353,6 +381,20 @@ graph LR
   yesterday's date for any session left open past midnight; the date and a
   cached "next business day" value now both self-correct in the background,
   without requiring a refresh or logout.
+- 🖨️ **Print driven by content-readiness, not a load event** — a hidden-iframe
+  print flow relied on the iframe's `load` event to know when to fire; that
+  event could arrive before the content was written (a silent no-op) or
+  reflect the iframe's own blank starting document instead (a blank printout),
+  depending on exactly when the handler was attached. Replaced with an
+  explicit wait on the one genuinely asynchronous part — the letterhead image
+  — capped by a timeout, so printing can never hang or fire too early. It
+  backs every print feature in the app, so the fix applied everywhere at once.
+- 🕐 **Date-parsing consistency audited, not assumed** — a date-only string and
+  a full timestamp parse differently in JavaScript (UTC vs. local time); a
+  days-until calculation mixed both forms and happened to still be correct for
+  this hospital's fixed time zone, but only by a comfortable-looking margin.
+  Traced by hand rather than left as "correct today, fragile tomorrow," and
+  standardized on one parsing path.
 
 ## 📝 Note on Scope
 
