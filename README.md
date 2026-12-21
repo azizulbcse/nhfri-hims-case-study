@@ -4,7 +4,7 @@
 ### Hospital Information Management System — Legacy-to-Web Migration
 
 A full-stack case study from my work building and migrating a hospital's
-operations software — from a 34-module desktop system I've co-developed since 2014,
+operations software — from a 42-module desktop system I've co-developed since 2014,
 to a modern web application.
 
 [![Next.js](https://img.shields.io/badge/Next.js_14-000000?style=for-the-badge&logo=next.js&logoColor=white)](#)
@@ -35,36 +35,123 @@ to a modern web application.
 
 ## 🏢 Background
 
-Since **2014**, I've been one of the core developers on this hospital's in-house
-**desktop Hospital Management System** (C# WinForms, Visual Studio, SQL Server) — a
-**34-module** solution still running in production across **two hospital branches**
-today. I've personally built and maintained the majority of these modules,
-including:
+Since joining in **November 2014**, I've been one of the core developers on this
+hospital's in-house **desktop Hospital Management System** (C#, .NET, Oracle) — a
+**42-module** solution still running in production today, across the original
+branch and a second branch (Darus Salam), which came online in **January 2016**
+running the same system. I've personally built and maintained the majority of
+these modules, including:
 
-| Area | Modules |
-|---|---|
-| **Accounts & Billing** | Cash Counter, General Accounts, Office Accounts, Billing, Hospital Statement, Financial Assistance Fund |
-| **Patient Management** | In-Patient, Out-Patient, Record Room, Consultant Chamber |
-| **Diagnostics** | Cath Lab, Echocardiography, ETT, Pathology, Radiology, Cardiac Wellness Center |
-| **Inventory & Pharmacy** | General Store, Medical Store, Pharmacy |
-| **HR & Admin** | HRM, Payroll, Security, Security Officer, IT, Audit, Library |
-| **Other** | Surgery, HTN (Hypertension Program), Freedom Fighters' Welfare, Service & Maintenance, Utility |
+- **Reception** — OPD ticket counter workflow (cutting + printing), patient
+  admission (IPD and staff-specific flows), doctor/ward transfer, a live
+  waiting-room queue display board (room-wise waiting/visited patient counts
+  per doctor), attendant pass card issuance with issue/return tracking,
+  hospital statistics reporting (date-range, branch-wise), and flexible,
+  user-configurable report generation (doctor-wise, monthly/yearly, and
+  more).
+- **Cash Counter / Billing** — the single enforced entry point for every test,
+  service, advance, and voucher payment across the whole system (no other
+  module can record a test or take cash manually) — handles Cash, Card, and
+  MFS (mobile banking); auto-prints a barcoded token (across two Epson
+  printer formats) scanned at the hospital's on-site bank booth to settle the
+  transaction; day-end and fully user-configurable reporting.
+- **Bill** — generates IPD patient bills, and produces the various
+  government/ministry-mandated reports each requires, in their own specific
+  format.
+- **ETT (Exercise Tolerance Test) Reporting** — a standardized
+  report-generation module for the cardiac stress-test lab, producing one
+  consistent clinical report format regardless of how the patient was
+  registered (OPD, IPD, Free, or Staff).
+- **Cardiac Wellness Center** — long-term cardiac follow-up care across
+  three structured programs: Post-Procedure follow-up, Heart Failure
+  management (health-card issuance, telephonic follow-up prescriptions), and
+  Hypertension (HTN) follow-up — each with new/follow-up patient entry,
+  inpatient history tracking, and patient lists across both hospital
+  branches, plus registry export to Excel.
+- **Echocardiography (Echo) Reporting** — standardized report generation
+  across 6 study types (2D, Color Doppler, Congenital, Pediatric, TEE, DSE)
+  and every patient category (OPD, IPD, Staff, Free) — fully
+  software-generated, no manual reports; dynamic, custom-date-range
+  productivity tracking showing report volume per doctor or per technician.
+- **Cath Lab** — one wristband-barcode scan checks a patient into the Cath
+  Lab (auto-pulling admission, diagnosis, and bed details); a second scan
+  after the procedure auto-adds the billing entry, and any stent or device
+  used is itself barcode-scanned straight onto the patient's bill.
+  Structured clinical-outcome entry forms cover several specialized
+  procedure types (Severe PAH, TOF, Pulmonary Valvuloplasty, medical device
+  implants), each with its own patient list. Day-end and month-end
+  doctor-wise procedure counts are compiled for email reporting.
+- **Financial Assistance Fund** — tracks patients receiving
+  charitable/subsidized treatment across three sponsor funds (Bashundara
+  Group, Lillah Fund, World Vision), each with its own patient entry,
+  patient list, and year-wise summary reporting.
+- **Freedom Fighters' Welfare** — tracks patients registered under the
+  government's Freedom Fighter welfare benefit, with an admin-approval step
+  before a patient is confirmed eligible, OPD/IPD-split patient lists, and
+  year-wise summary reporting.
+- **Hospital Statement** — monthly OPD/IPD statistics entry (by department
+  and consultant), separately for each branch, compiled into one Integrated
+  Form report for submission to hospital leadership.
+- **HRM (Human Resource Management)** — the hospital's full staff-lifecycle
+  system: employee master data (personal, educational, professional,
+  salary), CV/recruitment tracking, attendance with a structured
+  leave-application/approval workflow, department-specific duty rosters
+  (Cath Lab, CSSD, IT, Security, Canteen, and more), ID card issuance,
+  hostel allotment, and an extensive administrative reporting suite
+  (department/designation/grade/district-wise staff counts, attendance and
+  late-count summaries) used for both day-to-day HR and compliance
+  reporting.
+- **InPatient (IPD) Management** — built the clinical History Sheet
+  documentation forms (with dedicated cardiology and pediatric variants), and
+  the government-format Death Certificate module (Medical Certificate of
+  Cause of Death, with branch-specific and gender-specific variants); also
+  contributed ongoing updates across the module's other patient-management
+  forms.
+- **Surgery (Cardiac Surgery)** — documentation for the cardiac surgery
+  department across four procedure types (CABG, Valve, CABG+Valve, and
+  Congenital): operation registration and OT case lists, surgical team
+  setup, pre/post-operative Echo and Pathology result comparison, and
+  clinical-format Discharge Summary, Investigation, and Operation Notes
+  reports generated separately for each procedure type.
+- **Utility (Shared Reporting Toolbox)** — built the Supervisor Report hub, a
+  single consolidated screen letting ward supervisors pull any of 25+
+  day-to-day operational reports (daily/monthly patient statement, bed
+  statement, death notes, OPD ticket statement, nurse/HCA/ward-assistant
+  distribution and absentee lists, OT and procedure lists, admitted-under/
+  package statements, casual leave) for a chosen date range, separately for
+  each branch; this shared utility module is used across the whole system,
+  and I've contributed small updates to many of its other report forms over
+  time as well.
+
+These are the modules I've built end-to-end — over a decade on this system,
+I've touched nearly every module in some form.
+
+A handful of modules exist only at one branch — Darus Salam independently runs
+its own **Pediatric** and **Vascular Surgery** modules on top of the shared set
+above, which is where the 42-module count comes from.
 
 Alongside this, I independently built and maintain a separate **Pharmacy POS**
-system and a **Canteen Management** system for the hospital (also VS/SQL Server
-based).
+system and a **Canteen Management** system for the hospital (C#, .NET, SQL
+Server).
 
 This repository documents the **next chapter**: migrating that decade of
-hospital-domain knowledge into a modern web stack — while the legacy systems above
-stay live and keep writing to the same production database throughout the
-migration.
+hospital-domain knowledge into a modern web stack, running across the hospital's
+own network at both branches. Every screen in the desktop HMS requires a staff
+login, even for a routine lookup like checking a notice or a holiday — so a
+patient or visitor could only get that information through a staff member. The
+web migration's main goal is closing that gap: every module gets a real API and
+UI, and the modules that make sense for direct, unassisted use (notices,
+complaint status, holiday lookup, admission requests) get a no-login page of
+their own, while the legacy systems above stay live and keep writing to the same
+production database throughout the migration, with zero downtime.
 
 ## 🧭 Web Migration — Overview
 
 **National Heart Foundation Hospital & Research Institute (NHFH&RI)** is migrating
 its day-to-day hospital operations software to a modern web application — Next.js
-on the frontend, ASP.NET Core on the backend — rebuilding each module with real
-production data, real concurrent users, and zero tolerance for downtime.
+on the frontend, ASP.NET Core on the backend. I started this web migration in
+**July 2026**, rebuilding each module with real production data, real concurrent
+users, and zero tolerance for downtime.
 
 ## 🏗️ System Architecture
 
@@ -85,7 +172,7 @@ graph LR
     end
     subgraph Legacy["Still-Running Legacy Systems"]
         D["Legacy Web Screens"]
-        E["C# WinForms Desktop HMS<br/>34 modules, since 2014"]
+        E["C# WinForms Desktop HMS<br/>42 modules, since 2014"]
     end
 
     A -- "REST / JSON" --> B
@@ -111,16 +198,19 @@ graph LR
 |---|---|
 | **Frontend** | Next.js 14 (App Router), React, Tailwind CSS |
 | **Backend** | ASP.NET Core Web API, Clean Architecture, Dapper |
-| **Database** | Oracle |
-| **Legacy stack (since 2014)** | C# WinForms, Classic ASP.NET, SQL Server |
+| **Database** | Oracle — the same production database the legacy HMS below writes to |
+| **Legacy stack (since 2014)** | C# WinForms, Classic ASP.NET, Oracle |
 | **Patterns** | Repository + Unit of Work, lock-and-retry for tables shared with legacy systems |
+
+*The separate Pharmacy POS and Canteen Management systems mentioned above run on
+their own SQL Server database — they don't share data with the core HMS/web stack.*
 
 ## 📊 Impact at a Glance
 
 | | |
 |---|---|
 | 🏥 **12 years** | building this hospital's software, 2014–present |
-| 🧩 **34-module system** | the majority personally built, in the legacy desktop HMS across 2 branches |
+| 🧩 **42-module system** | the majority personally built, in the legacy desktop HMS across 2 branches |
 | 🎫 **Tens of thousands** | of live complaint records handled by the rebuilt helpdesk |
 | 📢 **Thousands** | of live notices migrated to the new public-facing system |
 
@@ -213,6 +303,13 @@ graph LR
   appointment or admission list for any consultant; the booking form itself is
   made unreachable once a past date is selected, since the write path has no
   date restriction of its own to fall back on.
+- **Public Admit Request board** — a no-login page where anyone can submit an
+  admission request and check its live status (Pending/Admitted/Cancelled) by
+  patient details alone, the same server-filtered privacy approach as the
+  other public pages, feeding the same admission queue staff already work from.
+- **No-slot daily alert** — a scheduled job emails a consultant automatically if
+  no appointment schedule has been generated for them for the day, instead of
+  staff finding out only when a patient shows up with no slot available.
 
 </details>
 
@@ -399,8 +496,8 @@ graph LR
 ## 📝 Note on Scope
 
 > This repository is a **written case study** of work delivered across these
-> projects — it does not contain the hospital's source code, data, specific
-> technology versions, or internal infrastructure details.
+> projects — it does not contain the hospital's source code, real data, or
+> internal infrastructure details.
 
 ## 🤝 Let's Connect
 
