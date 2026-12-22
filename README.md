@@ -310,6 +310,14 @@ their own SQL Server database — they don't share data with the core HMS/web st
 - **No-slot daily alert** — a scheduled job emails a consultant automatically if
   no appointment schedule has been generated for them for the day, instead of
   staff finding out only when a patient shows up with no slot available.
+- **HR-leave-aware booking** — appointment and admission booking now cross-check
+  the hospital's own HR-leave-approval records in real time, blocking a new OPD
+  or Admit booking for a consultant on an approved leave day (previously only an
+  ad-hoc, manually-marked day off was enforced). A live cross-reference against
+  existing bookings, run right after this went live, surfaced one already-booked
+  patient colliding with a leave approved after the booking — leading to a
+  standing conflict list on the leave-management page so any future case like it
+  surfaces on its own instead of needing a manual check.
 
 </details>
 
