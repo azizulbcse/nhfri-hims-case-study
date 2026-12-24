@@ -237,6 +237,13 @@ their own SQL Server database — they don't share data with the core HMS/web st
   resolved onto each record, all-time and daily send/success/failure stats, a
   full-detail view for truncated message bodies, CSV export of the current
   filtered result set, and a per-category volume breakdown.
+- **Staff ID-card-ready SMS alert** — notifies a staff member by SMS once their
+  printed ID card is ready for pickup. Deliberately built as a manual,
+  one-person-at-a-time trigger rather than a background job scanning HR records
+  for "card issued" staff, so a routine API restart can never mass-text an old
+  backlog; includes a live name/mobile preview before sending and a searchable
+  send-history view joined against HR employee records (name, department,
+  designation).
 
 </details>
 
@@ -289,6 +296,11 @@ their own SQL Server database — they don't share data with the core HMS/web st
   altering the existing production table.
 - **Consultant Time Setup** — mirrors an existing legacy desktop screen: generates
   per-doctor daily appointment slots from a start time, interval, and patient count.
+  Replaced the native time-picker's start-time field with an explicit hour/minute +
+  AM/PM control after realizing a wide chamber-hours window (9 AM–10 PM) meant a
+  correctly-entered 9 AM and an accidentally-left-AM 9 PM both stored as the
+  identical 24-hour value, a class of silent data-entry error the existing
+  out-of-hours warning couldn't catch.
 - **Consultant Management** — admin CRUD mapping hospital staff to the "active
   consultants" used across every booking module; contact details (email, mobile)
   captured here write to the one HR record shared with the rest of the hospital's
@@ -317,7 +329,12 @@ their own SQL Server database — they don't share data with the core HMS/web st
   existing bookings, run right after this went live, surfaced one already-booked
   patient colliding with a leave approved after the booking — leading to a
   standing conflict list on the leave-management page so any future case like it
-  surfaces on its own instead of needing a manual check.
+  surfaces on its own instead of needing a manual check. A later hospital-wide
+  policy change allowed Admit (never a new OPD booking) to proceed specifically
+  on a consultant's last approved leave day; a data check run before shipping it
+  found roughly 8% of the past year's approved leaves are single-day, which would
+  have silently defeated the entire leave-block if the exception had been scoped
+  as "any day of a short leave" instead of "the final day only."
 
 </details>
 
